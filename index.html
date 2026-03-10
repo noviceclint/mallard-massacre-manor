@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mallard Massacre Manor | Duck Hunting Lodge & Outfitters</title>
+  <link rel="icon" type="image/png" href="nanobanana-output/mallard_duck_skull_icon_edgy_agg_1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;700;900&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ===========================
+       CSS VARIABLES & RESET
+    =========================== */
+    :root {
+      --black: #0d0d0d;
+      --charcoal: #1a1a1a;
+      --charcoal-light: #242424;
+      --green-deep: #2d4a2e;
+      --green-dark: #1e331f;
+      --green-muted: #3a5c3b;
+      --red-blood: #8b1a1a;
+      --red-bright: #a82222;
+      --amber: #c8842a;
+      --amber-light: #d4993f;
+      --bone: #e8ddd0;
+      --bone-muted: #c4b8a8;
+      --white-smoke: #f0ebe4;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--black);
+      color: var(--bone);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--red-blood);
+      color: var(--bone);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===========================
+       LOADING SCREEN
+    =========================== */
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-logo {
+      width: 120px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    .loader-text {
+      margin-top: 1.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.5em;
+      color: var(--bone-muted);
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.3s;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===========================
+       NAVIGATION
+    =========================== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.25rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+    }
+    .nav.scrolled {
+      background: rgba(13, 13, 13, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 0.75rem 3rem;
+      box-shadow: 0 2px 40px rgba(0,0,0,0.5);
+    }
+    .nav-logo {
+      height: 55px;
+      transition: height 0.4s ease;
+    }
+    .nav.scrolled .nav-logo {
+      height: 40px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bone-muted);
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--red-blood);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover {
+      color: var(--bone);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .nav-cta {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      padding: 0.6rem 1.8rem;
+      background: var(--red-blood);
+      color: var(--bone) !important;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      background: var(--red-bright);
+      transform: translateY(-1px);
+    }
+
+    /* Mobile nav toggle */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+    .nav-toggle span {
+      width: 28px;
+      height: 2px;
+      background: var(--bone);
+      transition: all 0.3s ease;
+    }
+
+    /* ===========================
+       HERO SECTION
+    =========================== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('nanobanana-output/dramatic_wide_panoramic_169_phot.png');
+      background-size: cover;
+      background-position: center 30%;
+      transform: scale(1.1);
+      transition: transform 8s ease-out;
+    }
+    .hero.visible .hero-bg {
+      transform: scale(1);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(13, 13, 13, 0.95) 0%,
+        rgba(13, 13, 13, 0.6) 30%,
+        rgba(13, 13, 13, 0.2) 60%,
+        rgba(13, 13, 13, 0.3) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 5vw 8vh;
+      max-width: 900px;
+    }
+    .hero-tagline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.75rem, 1.2vw, 1rem);
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: heroReveal 0.8s ease forwards 0.5s;
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: clamp(2.5rem, 7vw, 6rem);
+      line-height: 0.95;
+      color: var(--bone);
+      text-shadow: 0 4px 60px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: translateY(40px);
+      animation: heroReveal 1s ease forwards 0.7s;
+    }
+    .hero-title span {
+      color: var(--red-blood);
+    }
+    .hero-subtitle {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      color: var(--bone-muted);
+      margin-top: 1.5rem;
+      max-width: 550px;
+      line-height: 1.7;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: heroReveal 0.8s ease forwards 1s;
+    }
+    .hero-cta-group {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: heroReveal 0.8s ease forwards 1.3s;
+    }
+    @keyframes heroReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      padding: 1rem 2.5rem;
+      background: var(--red-blood);
+      color: var(--bone);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--red-bright);
+      transform: translateX(-101%);
+      transition: transform 0.4s ease;
+    }
+    .btn-primary:hover::before {
+      transform: translateX(0);
+    }
+    .btn-primary span {
+      position: relative;
+      z-index: 1;
+    }
+    .btn-primary .arrow {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.3s ease;
+    }
+    .btn-primary:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      padding: 1rem 2.5rem;
+      background: transparent;
+      color: var(--bone);
+      border: 1px solid rgba(232, 221, 208, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: heroReveal 0.8s ease forwards 1.8s;
+    }
+    .scroll-indicator span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--bone-muted);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--bone-muted), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ===========================
+       SECTION SHARED
+    =========================== */
+    section {
+      position: relative;
+    }
+    .section-pad {
+      padding: 10rem 5vw;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+    .reveal-delay-4 { transition-delay: 0.6s; }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.5rem;
+    }
+    .section-heading {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      line-height: 1.1;
+      color: var(--bone);
+      max-width: 700px;
+    }
+    .section-heading em {
+      font-style: normal;
+      color: var(--red-blood);
+    }
+
+    /* Divider line */
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--red-blood);
+      margin: 2rem 0;
+    }
+
+    /* ===========================
+       ABOUT / INTRO SECTION
+    =========================== */
+    .about {
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+    .about::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('nanobanana-output/seamless_dark_repeating_pattern_.png');
+      background-size: 512px;
+      opacity: 0.06;
+    }
+    .about-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .about-text p {
+      font-weight: 300;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: var(--bone-muted);
+      margin-top: 1.5rem;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .stat {
+      padding: 1.5rem 0;
+      border-top: 1px solid rgba(232, 221, 208, 0.1);
+    }
+    .stat-number {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 2.5rem;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bone-muted);
+      margin-top: 0.5rem;
+    }
+    .about-image {
+      position: relative;
+    }
+    .about-image img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      filter: saturate(0.85) contrast(1.1);
+    }
+    .about-image::after {
+      content: '';
+      position: absolute;
+      inset: -15px;
+      border: 1px solid rgba(139, 26, 26, 0.3);
+      pointer-events: none;
+    }
+
+    /* ===========================
+       FULL-BLEED PARALLAX IMAGE
+    =========================== */
+    .parallax-section {
+      position: relative;
+      height: 70vh;
+      min-height: 500px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .parallax-bg {
+      position: absolute;
+      inset: -20%;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .parallax-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 13, 13, 0.6);
+    }
+    .parallax-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 800px;
+      padding: 0 2rem;
+    }
+    .parallax-quote {
+      font-family: 'Cinzel', serif;
+      font-weight: 400;
+      font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+      line-height: 1.4;
+      color: var(--bone);
+    }
+    .parallax-quote em {
+      font-style: normal;
+      color: var(--red-blood);
+    }
+    .parallax-attr {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 300;
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-top: 2rem;
+    }
+
+    /* ===========================
+       EXPERIENCE CARDS
+    =========================== */
+    .experience {
+      background: var(--black);
+    }
+    .experience-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 5rem;
+    }
+    .experience-header p {
+      font-weight: 300;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--bone-muted);
+      margin-top: 1.5rem;
+    }
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .exp-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .exp-card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.8s ease, filter 0.8s ease;
+      filter: saturate(0.6) brightness(0.7);
+    }
+    .exp-card:hover .exp-card-bg {
+      transform: scale(1.08);
+      filter: saturate(0.9) brightness(0.5);
+    }
+    .exp-card-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem;
+      background: linear-gradient(to top, rgba(13,13,13,0.9) 0%, transparent 60%);
+      transition: background 0.5s ease;
+    }
+    .exp-card:hover .exp-card-content {
+      background: linear-gradient(to top, rgba(13,13,13,0.95) 0%, rgba(13,13,13,0.3) 80%);
+    }
+    .exp-card-number {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 4rem;
+      color: rgba(139, 26, 26, 0.4);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      transition: color 0.5s ease;
+    }
+    .exp-card:hover .exp-card-number {
+      color: var(--red-blood);
+    }
+    .exp-card-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--bone);
+      margin-bottom: 0.75rem;
+    }
+    .exp-card-desc {
+      font-weight: 300;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--bone-muted);
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.5s ease, opacity 0.5s ease;
+    }
+    .exp-card:hover .exp-card-desc {
+      max-height: 200px;
+      opacity: 1;
+    }
+
+    /* ===========================
+       THE PROPERTY
+    =========================== */
+    .property {
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+    .property::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--red-blood), transparent);
+    }
+    .property-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .property-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .feature {
+      padding: 1.5rem;
+      border: 1px solid rgba(232, 221, 208, 0.08);
+      background: rgba(255,255,255,0.02);
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    .feature:hover {
+      border-color: var(--red-blood);
+      background: rgba(139, 26, 26, 0.05);
+    }
+    .feature-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .feature-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bone);
+    }
+    .feature-detail {
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: var(--bone-muted);
+      margin-top: 0.25rem;
+    }
+    .property-text p {
+      font-weight: 300;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--bone-muted);
+      margin-top: 1.5rem;
+    }
+    .property-image-stack {
+      position: relative;
+    }
+    .property-image-stack img:first-child {
+      width: 85%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      filter: saturate(0.8) contrast(1.1);
+    }
+    .property-image-stack img:last-child {
+      position: absolute;
+      bottom: -2rem;
+      right: 0;
+      width: 55%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border: 4px solid var(--charcoal);
+      filter: saturate(0.8);
+    }
+
+    /* ===========================
+       CTA SECTION
+    =========================== */
+    .cta-section {
+      position: relative;
+      padding: 12rem 5vw;
+      text-align: center;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('nanobanana-output/seamless_dark_repeating_pattern_.png');
+      background-size: 512px;
+      opacity: 0.04;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(139,26,26,0.15), transparent 70%);
+    }
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+    .cta-heading {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+      line-height: 1.05;
+      color: var(--bone);
+      margin-bottom: 1.5rem;
+    }
+    .cta-heading em {
+      font-style: normal;
+      color: var(--red-blood);
+    }
+    .cta-sub {
+      font-weight: 300;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--bone-muted);
+      margin-bottom: 3rem;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ===========================
+       BOOKING PLACEHOLDER
+    =========================== */
+    .booking-placeholder {
+      max-width: 600px;
+      margin: 3rem auto 0;
+      padding: 3rem;
+      border: 1px dashed rgba(232, 221, 208, 0.2);
+      background: rgba(255,255,255,0.02);
+    }
+    .booking-placeholder p {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bone-muted);
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    .footer {
+      background: var(--black);
+      padding: 5rem 5vw 2rem;
+      border-top: 1px solid rgba(232, 221, 208, 0.06);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(232, 221, 208, 0.06);
+    }
+    .footer-brand img {
+      height: 60px;
+      margin-bottom: 1.5rem;
+    }
+    .footer-brand p {
+      font-weight: 300;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--bone-muted);
+      max-width: 320px;
+    }
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.5rem;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col li {
+      margin-bottom: 0.75rem;
+    }
+    .footer-col a {
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--bone-muted);
+      transition: color 0.3s ease;
+    }
+    .footer-col a:hover {
+      color: var(--bone);
+    }
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(232, 221, 208, 0.3);
+    }
+    .footer-location {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(232, 221, 208, 0.3);
+    }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 1024px) {
+      .about-grid,
+      .property-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+      .exp-card {
+        aspect-ratio: 16/9;
+      }
+      .exp-card-desc {
+        max-height: none;
+        opacity: 1;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        padding: 1rem 1.5rem;
+      }
+      .nav.scrolled {
+        padding: 0.5rem 1.5rem;
+      }
+      .nav-links {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(13, 13, 13, 0.98);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .nav-links a {
+        font-size: 1.2rem;
+      }
+      .nav-toggle {
+        display: flex;
+      }
+      .section-pad {
+        padding: 6rem 1.5rem;
+      }
+      .hero-content {
+        padding: 0 1.5rem 6rem;
+      }
+      .about-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .property-features {
+        grid-template-columns: 1fr;
+      }
+      .property-image-stack img:last-child {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        width: 100%;
+        margin-top: 1rem;
+        border: none;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+      }
+      .parallax-bg {
+        background-attachment: scroll;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <img src="nanobanana-output/mallard_duck_skull_icon_edgy_agg_1.png" alt="Loading" class="loader-logo">
+    <div class="loader-text">Loading the Massacre</div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" id="nav">
+    <a href="#">
+      <img src="nanobanana-output/mallard_massacre_manor_logo_desi.png" alt="Mallard Massacre Manor" class="nav-logo">
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">The Lodge</a></li>
+      <li><a href="#experience">The Hunt</a></li>
+      <li><a href="#property">The Land</a></li>
+      <li><a href="#booking" class="nav-cta">Book Your Hunt</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-tagline">Dearborn, Missouri &mdash; Platte County</p>
+      <h1 class="hero-title">
+        Mallard<br><span>Massacre</span><br>Manor
+      </h1>
+      <p class="hero-subtitle">
+        134 acres of untamed river bottoms, flooded timber, and wetlands.
+        Where the birds fall and the stories never end.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#booking" class="btn-primary">
+          <span>Check Availability</span>
+          <span class="arrow">&rarr;</span>
+        </a>
+        <a href="#experience" class="btn-ghost">Explore the Hunt</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about section-pad" id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label reveal">The Lodge</p>
+        <h2 class="section-heading reveal reveal-delay-1">
+          Built for Hunters.<br><em>By Hunters.</em>
+        </h2>
+        <div class="divider reveal reveal-delay-2"></div>
+        <p class="reveal reveal-delay-2">
+          Mallard Massacre Manor isn't your grandfather's duck camp. It's 3,000 square feet
+          of purpose-built hunting lodge nestled on the banks of the Platte River, with 1.7 miles
+          of prime riverfront running through hardwood bottoms, flooded fields, and managed wetlands.
+        </p>
+        <p class="reveal reveal-delay-3">
+          Two bedrooms, two-and-a-half baths, and enough room to stage a full-scale assault on
+          every flyway that crosses our land. After the hunt, clean your birds in the processing
+          area, hang your waders, and settle into the great room with a drink and a story.
+        </p>
+        <div class="about-stats reveal reveal-delay-4">
+          <div class="stat">
+            <div class="stat-number">134</div>
+            <div class="stat-label">Acres of Prime Ground</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">1.7</div>
+            <div class="stat-label">Miles of River Front</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">54</div>
+            <div class="stat-label">Acres WRP Enrolled</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Managed Flood Pools</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-image reveal reveal-delay-2">
+        <img src="nanobanana-output/social_media_promotional_card_fo.png" alt="The Lodge at Mallard Massacre Manor">
+      </div>
+    </div>
+  </section>
+
+  <!-- PARALLAX QUOTE -->
+  <section class="parallax-section">
+    <div class="parallax-bg" style="background-image: url('nanobanana-output/dark_cinematic_wide_169_photogra.png');"></div>
+    <div class="parallax-overlay"></div>
+    <div class="parallax-content reveal">
+      <p class="parallax-quote">
+        &ldquo;The marsh doesn't care about your <em>comfort zone</em>.
+        It rewards those who show up before dawn and stay past reason.&rdquo;
+      </p>
+      <p class="parallax-attr">&mdash; The Manor Creed</p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience section-pad" id="experience">
+    <div class="experience-header">
+      <p class="section-label reveal">The Hunt</p>
+      <h2 class="section-heading reveal reveal-delay-1" style="margin: 0 auto;">
+        Three Ways to<br><em>Get After It</em>
+      </h2>
+      <p class="reveal reveal-delay-2">
+        Whether you're a seasoned caller or picking up a shotgun for the first time,
+        we run hunts that match your appetite for carnage.
+      </p>
+    </div>
+    <div class="experience-grid">
+      <div class="exp-card reveal">
+        <div class="exp-card-bg" style="background-image: url('nanobanana-output/dramatic_wide_panoramic_169_phot.png');"></div>
+        <div class="exp-card-content">
+          <div class="exp-card-number">01</div>
+          <h3 class="exp-card-title">Guided Day Hunt</h3>
+          <p class="exp-card-desc">
+            Full-service guided hunt with decoy spread, blind setup, calling, and bird
+            retrieval. Show up, shoot, and leave the rest to us. Includes lunch and bird processing.
+          </p>
+        </div>
+      </div>
+      <div class="exp-card reveal reveal-delay-1">
+        <div class="exp-card-bg" style="background-image: url('nanobanana-output/dark_cinematic_wide_169_photogra.png');"></div>
+        <div class="exp-card-content">
+          <div class="exp-card-number">02</div>
+          <h3 class="exp-card-title">Lodge & Hunt Package</h3>
+          <p class="exp-card-desc">
+            Two-night stay at the Manor with morning and afternoon hunts. Meals included.
+            Bring your crew, we'll handle the logistics. The full Massacre experience.
+          </p>
+        </div>
+      </div>
+      <div class="exp-card reveal reveal-delay-2">
+        <div class="exp-card-bg" style="background-image: url('nanobanana-output/social_media_promotional_card_fo_1.png');"></div>
+        <div class="exp-card-content">
+          <div class="exp-card-number">03</div>
+          <h3 class="exp-card-title">Corporate & Groups</h3>
+          <p class="exp-card-desc">
+            Private land access for groups up to 12. Custom itineraries, catered meals,
+            and team-building that actually involves teamwork. Your board meeting just got interesting.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PROPERTY -->
+  <section class="property section-pad" id="property">
+    <div class="property-grid">
+      <div class="property-text">
+        <p class="section-label reveal">The Land</p>
+        <h2 class="section-heading reveal reveal-delay-1">
+          134 Acres of<br><em>Organized Chaos</em>
+        </h2>
+        <div class="divider reveal reveal-delay-2"></div>
+        <p class="reveal reveal-delay-2">
+          Situated along the Platte River in Dearborn, Missouri, the Manor sits on
+          a diverse mix of income-producing cropland, hardwood forest, and managed wetlands
+          — all engineered for one purpose: bringing birds in low.
+        </p>
+        <p class="reveal reveal-delay-3">
+          With 54 acres enrolled in the Wetlands Reserve Program and four purpose-built
+          flood pools, we control the water, which means we control the hunt.
+          The river bottom hardwoods and agricultural fields create a natural funnel
+          that stacks birds when conditions are right.
+        </p>
+        <div class="property-features reveal reveal-delay-4">
+          <div class="feature">
+            <div class="feature-icon">🌊</div>
+            <div class="feature-title">River Access</div>
+            <div class="feature-detail">1.7 miles of Platte River frontage</div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🌾</div>
+            <div class="feature-title">Crop Fields</div>
+            <div class="feature-detail">Active income-producing ag land</div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🦆</div>
+            <div class="feature-title">Flood Pools</div>
+            <div class="feature-detail">4 managed pools for waterfowl</div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🌲</div>
+            <div class="feature-title">Timber</div>
+            <div class="feature-detail">Hardwood forest & bottomland</div>
+          </div>
+        </div>
+      </div>
+      <div class="property-image-stack reveal reveal-delay-2">
+        <img src="nanobanana-output/social_media_promotional_card_fo_1.png" alt="The Property">
+        <img src="nanobanana-output/social_media_promotional_card_fo.png" alt="The Lodge">
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / BOOKING -->
+  <section class="cta-section" id="booking">
+    <div class="cta-inner">
+      <p class="section-label reveal">Season 2026-2027</p>
+      <h2 class="cta-heading reveal reveal-delay-1">
+        Dates Are <em>Filling Fast.</em><br>Secure Your Spot.
+      </h2>
+      <p class="cta-sub reveal reveal-delay-2">
+        Check available dates and pricing for the upcoming season.
+        Groups of 4-12 hunters. Early bird rates available through August.
+      </p>
+      <div class="cta-buttons reveal reveal-delay-3">
+        <a href="#" class="btn-primary">
+          <span>Check Dates & Pricing</span>
+          <span class="arrow">&rarr;</span>
+        </a>
+        <a href="#" class="btn-ghost">Call Us: (816) 555-DUCK</a>
+      </div>
+      <div class="booking-placeholder reveal reveal-delay-4">
+        <p>[ Booking calendar & pricing module — coming soon ]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="nanobanana-output/mallard_massacre_manor_logo_desi_2.png" alt="Mallard Massacre Manor">
+        <p>
+          A duck hunting guide service and lodge in the heart of Missouri's
+          Platte River country. Where the birds fall and the stories never end.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Hunt</h4>
+        <ul>
+          <li><a href="#experience">Guided Day Hunt</a></li>
+          <li><a href="#experience">Lodge Package</a></li>
+          <li><a href="#experience">Corporate Events</a></li>
+          <li><a href="#booking">Book Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>The Manor</h4>
+        <ul>
+          <li><a href="#about">The Lodge</a></li>
+          <li><a href="#property">The Land</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">(816) 555-DUCK</a></li>
+          <li><a href="#">hunt@mallardmassacre.com</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Mallard Massacre Manor. All rights reserved.</p>
+      <p class="footer-location">21195 Edgerton Junction Rd &bull; Dearborn, MO 64439</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Loader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+        document.getElementById('hero').classList.add('visible');
+      }, 1200);
+    });
+
+    // Sticky nav
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // Parallax on scroll
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      document.querySelectorAll('.parallax-bg').forEach(bg => {
+        const section = bg.closest('.parallax-section');
+        const rect = section.getBoundingClientRect();
+        const speed = 0.3;
+        bg.style.transform = `translateY(${rect.top * speed}px)`;
+      });
+    });
+
+    // Smooth anchor scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
